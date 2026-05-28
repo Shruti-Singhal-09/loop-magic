@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register - Loop Magic</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <style>
+        body { background: #E0CBB9; font-family: 'Segoe UI', sans-serif; min-height: 100vh; display: flex; align-items: center; }
+        .card { border: none; border-radius: 16px; box-shadow: 0 4px 24px rgba(117,75,77,0.1); }
+        .brand { font-size: 24px; font-weight: 500; color: #754B4D; letter-spacing: 2px; }
+        .brand-sub { font-size: 13px; color: #AB8882; margin-bottom: 24px; }
+        label { font-size: 13px; color: #754B4D; font-weight: 500; }
+        .form-control { border: 1px solid #E0CBB9; border-radius: 8px; padding: 10px 14px; font-size: 14px; color: #754B4D; }
+        .form-control:focus { border-color: #A86A65; box-shadow: 0 0 0 3px rgba(168,106,101,0.15); }
+        .btn-register { background: #754B4D; color: #E0CBB9; border: none; border-radius: 24px; padding: 12px; font-size: 14px; width: 100%; }
+        .btn-register:hover { background: #A86A65; color: #E0CBB9; }
+        a { color: #A86A65; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card p-4">
+                <div class="text-center mb-3">
+                    <div class="brand">🧶 Loop Magic</div>
+                    <div class="brand-sub">Create your account</div>
+                </div>
+
+                <div th:if="${error}" class="alert alert-danger py-2 text-center" style="font-size:13px;" th:text="${error}"></div>
+
+                <form method="post" th:action="@{/register}">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <div class="mb-3">
+                        <label>Full Name</label>
+                        <input type="text" name="name" class="form-control mt-1" placeholder="Your name" required/>
+                    </div>
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control mt-1" placeholder="you@email.com" required/>
+                    </div>
+                    <div class="mb-4">
+                        <label>Password</label>
+                        <input type="password" name="password" class="form-control mt-1" placeholder="••••••••" required/>
+                    </div>
+                    <button type="submit" class="btn-register">Create Account</button>
+                </form>
+                <p class="text-center mt-3" style="font-size: 13px; color: #AB8882;">
+                    Already have an account? <a href="/login">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
